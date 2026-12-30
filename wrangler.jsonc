@@ -1,8 +1,26 @@
 {
-  "name": "my-journal",
-  "main": "worker/index.ts",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "dist" },
-  "d1_databases": [{ "binding": "DB", "database_name": "journal", "database_id": "00000000-0000-0000-0000-000000000000" }],
-  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "journal-photos" }]
+	"name": "my-journal",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "dist"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "journal",
+			"database_id": "d50bcd62-7987-4b62-84d9-6c75327e730a"
+		},
+		{
+			"binding": "journal",
+			"database_name": "journal",
+			"database_id": "d50bcd62-7987-4b62-84d9-6c75327e730a"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "PHOTOS",
+			"bucket_name": "journal-photos"
+		}
+	]
 }

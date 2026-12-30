@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS account (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  username TEXT NOT NULL,
+  salt TEXT NOT NULL,
+  auth_hash TEXT NOT NULL,
+  wrapped_key TEXT NOT NULL,
+  recovery_hash TEXT NOT NULL,
+  recovery_wrapped_key TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS failures (ip TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS pages (
+  id TEXT PRIMARY KEY,
+  date TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  version INTEGER NOT NULL,
+  body TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pages_date ON pages (date, created);
+CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, page_id TEXT NOT NULL, size INTEGER NOT NULL);
